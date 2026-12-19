@@ -1,0 +1,8 @@
+{
+  "name": "acommit",
+  "version": "0.1.0",
+  "description": "/acommit: commits the working tree in the repository's own commit style, split into logical commits.",
+  "author": {
+    "name": "andvarfolomeev"
+  }
+}

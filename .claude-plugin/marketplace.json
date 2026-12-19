@@ -9,6 +9,11 @@
       "name": "agent-status",
       "source": "./plugins/agent-status",
       "description": "Reports the agent's state (working, blocked, done) to tmux: tab markers and an agent picker."
+    },
+    {
+      "name": "acommit",
+      "source": "./plugins/acommit",
+      "description": "/acommit: commits the working tree in the repository's own commit style, split into logical commits."
     }
   ]
 }

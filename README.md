@@ -12,6 +12,7 @@
 | Плагин | Что делает |
 |---|---|
 | [agent-status](plugins/agent-status) | Состояние агента (работает, ждёт вас, закончил) в табах tmux и пикер агентов |
+| [acommit](plugins/acommit) | `/acommit`: коммиты в стиле истории репозитория, с разбиением на логические части |
 
 ## Установка
 
@@ -20,6 +21,7 @@ Claude Code:
 ```sh
 claude plugin marketplace add <путь-или-git-url>
 claude plugin install agent-status@agents
+claude plugin install acommit@agents
 ```
 
 Codex:
@@ -27,6 +29,7 @@ Codex:
 ```sh
 codex plugin marketplace add <путь-или-git-url>
 codex plugin add agent-status@agents
+codex plugin add acommit@agents
 ```
 
 ## Новый плагин

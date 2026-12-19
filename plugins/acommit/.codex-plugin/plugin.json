@@ -1,0 +1,15 @@
+{
+  "name": "acommit",
+  "version": "0.1.0",
+  "description": "/acommit: commits the working tree in the repository's own commit style, split into logical commits.",
+  "author": {
+    "name": "andvarfolomeev"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Auto Commit",
+    "shortDescription": "Commits in the repo's style, split by logical change",
+    "developerName": "andvarfolomeev",
+    "category": "Productivity"
+  }
+}
