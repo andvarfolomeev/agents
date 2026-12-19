@@ -1,0 +1,15 @@
+{
+  "name": "agent-status",
+  "version": "0.1.0",
+  "description": "Reports the agent's state (working, blocked, done) to tmux: tab markers and an agent picker.",
+  "author": {
+    "name": "andvarfolomeev"
+  },
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Agent Status",
+    "shortDescription": "Agent state in tmux tabs and picker",
+    "developerName": "andvarfolomeev",
+    "category": "Productivity"
+  }
+}

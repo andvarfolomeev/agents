@@ -1,0 +1,46 @@
+#!/bin/sh
+# agent-state STATE APP
+#
+# Records an agent's state on the tmux pane it runs in, as pane options
+# @agent_state, @agent_app and @agent_since (epoch of the last state change).
+# Agent hooks call it; their JSON on stdin is ignored. Outside tmux it does
+# nothing, so the plugin is harmless there.
+#
+# STATE: idle | working | blocked | done | error | clear (forget the agent)
+
+[ -n "${TMUX_PANE:-}" ] || exit 0
+command -v tmux >/dev/null 2>&1 || exit 0
+
+state=${1:?state}
+app=${2:-}
+pane=$TMUX_PANE
+
+old=$(tmux display -p -t "$pane" '#{@agent_state}' 2>/dev/null) || exit 0
+
+if [ "$state" = clear ]; then
+  [ -n "$old" ] || exit 0
+  tmux set -pu -t "$pane" @agent_state \; \
+    set -pu -t "$pane" @agent_app \; \
+    set -pu -t "$pane" @agent_since
+else
+  # A turn that ends while its pane is on a focused screen has been seen
+  case $state in
+    done | error)
+      if [ "$(tmux display -p -t "$pane" '#{&&:#{pane_active},#{window_active}}')" = 1 ] &&
+        tmux list-clients -t "$pane" -F '#{client_flags}' | grep -q focused; then
+        state=idle
+      fi
+      ;;
+  esac
+  # Tool hooks fire on every call: keep @agent_since at the turn's start
+  [ "$state" = "$old" ] && exit 0
+  tmux set -p -t "$pane" @agent_state "$state" \; \
+    set -p -t "$pane" @agent_app "$app" \; \
+    set -p -t "$pane" @agent_since "$(date +%s)"
+fi
+
+# Pane options don't redraw the status line on their own
+tmux list-clients -F '#{client_name}' | while IFS= read -r client; do
+  tmux refresh-client -S -t "$client"
+done
+exit 0

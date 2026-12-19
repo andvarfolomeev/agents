@@ -1,0 +1,41 @@
+{
+  "description": "Codex: report the session's state to tmux (see bin/agent-state)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" idle codex", "timeout": 5 }]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" working codex", "timeout": 5 }]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" blocked codex", "timeout": 5 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" working codex", "timeout": 5 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" done codex", "timeout": 5 }]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" idle codex", "timeout": 3 }]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [{ "type": "command", "command": "sh \"$PLUGIN_ROOT/bin/agent-state\" clear codex", "timeout": 3 }]
+      }
+    ]
+  }
+}

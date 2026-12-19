@@ -1,0 +1,2 @@
+# ~/.gitignore_global ignores .agents; here it is the Codex marketplace
+!/.agents/

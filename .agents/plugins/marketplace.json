@@ -1,0 +1,20 @@
+{
+  "name": "agents",
+  "interface": {
+    "displayName": "Agents"
+  },
+  "plugins": [
+    {
+      "name": "agent-status",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agent-status"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
