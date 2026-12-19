@@ -13,7 +13,7 @@ opt() {
 # prefix + key: agent picker; prefix + next key: the agent that needs you most
 # (display-popup doesn't expand formats in its command; run-shell does)
 tmux bind "$(opt @agent-status-picker-key a)" \
-  run -b "tmux display-popup -c '#{client_name}' -E -w 90% -h 80% \"'$scripts/picker.sh' '#{client_name}'\""
+  run -b "tmux display-popup -c '#{client_name}' -E -B -w 90% -h 85% \"'$scripts/picker.sh' '#{client_name}'\""
 tmux bind "$(opt @agent-status-next-key A)" \
   run -b "'$scripts/next.sh' '#{client_name}' '#{pane_id}'"
 
